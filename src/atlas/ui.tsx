@@ -89,7 +89,7 @@ export const LightboxProvider = ({ children }: { children: ReactNode }) => {
       {children}
       {m && createPortal(
         <div role="dialog" aria-modal="true" aria-label={m.title}
-          style={{ position: 'fixed', inset: 0, zIndex: 200, background: 'rgba(242,237,226,.985)', display: 'grid', gridTemplateRows: 'auto 1fr auto', padding: '14px var(--gutter) 18px' }}>
+          style={{ position: 'fixed', inset: 0, zIndex: 200, background: 'rgba(250,250,248,.985)', display: 'grid', gridTemplateRows: 'auto 1fr auto', padding: '14px var(--gutter) 18px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span className="a-label">Plate {String((idx ?? 0) + 1).padStart(2, '0')} / {String(maps.length).padStart(2, '0')} · {m.theme}</span>
             <button className="a-label" onClick={() => setIdx(null)} data-cursor="Close" style={{ color: 'var(--ink)' }}>Close ×</button>

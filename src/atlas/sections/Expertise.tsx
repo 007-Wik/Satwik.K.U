@@ -9,15 +9,15 @@ const Expertise = () => {
   const d = disciplines[i];
   const certs = certsFor(d);
   return (
-    <section id="expertise" className="a-section" style={{ background: 'rgba(232,225,208,.92)' }}>
+    <section id="expertise" className="a-section" style={{ background: 'rgba(240,240,236,.92)' }}>
       <div className="a-wrap">
-        <PlateHead n="02" label="Disciplines" right={`${disciplines.length} areas · each with evidence`} />
+        <PlateHead n="02" label="Disciplines" right={`${disciplines.length} areas`} />
         <h2 className="a-h2" style={{ marginBottom: 'clamp(16px,2vw,28px)' }}>
           <MaskLines lines={[<>Nine disciplines,</>, <><span className="a-em">one thread: water.</span></>]} />
         </h2>
         <Reveal>
           <p className="a-lede" style={{ marginBottom: 'clamp(34px,5vw,70px)' }}>
-            From tractor gearboxes to dam breaches to a live flood-forecasting system — pick a discipline to see the projects, roles, tools and credentials behind it.
+            From catchment hydrology to dam safety to a live flood-forecasting system — each discipline backed by fieldwork, research and certified training.
           </p>
         </Reveal>
 
@@ -35,18 +35,6 @@ const Expertise = () => {
 
           <div key={d.id} className="ex-panel">
             <h3 className="a-h3" style={{ fontSize: 'clamp(1.6rem,2.8vw,2.5rem)', maxWidth: '24ch' }}>{d.claim}</h3>
-
-            <div className="a-label" style={{ margin: '30px 0 6px', color: 'var(--ink)' }}>Evidence</div>
-            {d.proof.map((p) => (
-              <div key={p.what} className="pf-row" style={{ display: 'grid', gap: '4px 22px', padding: '14px 0', borderTop: '1px solid var(--rule)' }}>
-                <div>
-                  <div>{p.what}</div>
-                  <div className="a-label" style={{ marginTop: 5 }}>{p.where}</div>
-                </div>
-                <div className="a-label" style={{ color: 'var(--signal)', whiteSpace: 'nowrap' }}>{p.when}</div>
-              </div>
-            ))}
-            <div className="a-rule-soft" />
 
             <div className="ex-two" style={{ display: 'grid', gap: '26px 40px', marginTop: 30 }}>
               <div>
@@ -73,8 +61,7 @@ const Expertise = () => {
         </div>
       </div>
       <style>{`
-        .ex-grid{grid-template-columns:1fr}.pf-row{grid-template-columns:1fr}.ex-two{grid-template-columns:1fr}
-        @media(min-width:620px){.pf-row{grid-template-columns:minmax(0,1fr) auto}}
+        .ex-grid{grid-template-columns:1fr}.ex-two{grid-template-columns:1fr}
         @media(min-width:960px){.ex-grid{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}.ex-two{grid-template-columns:1fr 1fr}}
       `}</style>
     </section>

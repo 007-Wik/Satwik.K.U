@@ -65,7 +65,7 @@ const Trajectory = () => {
               <span className="a-label" style={{ position: 'absolute', left: -118, top: 12, width: 108, color: 'var(--ink)' }}>{t.name}</span>
               {t.bars.map((b) => (
                 <button key={b.id} onMouseEnter={() => setInfo({ title: b.label, sub: b.sub })} onFocus={() => setInfo({ title: b.label, sub: b.sub })} data-cursor="Info" aria-label={`${b.label}. ${b.sub}`}
-                  style={{ position: 'absolute', left: pct(b.from), width: `calc(${pct(b.to - b.from)} - 2px)`, top: 8 + b.lane * lh, height: lh - 6, background: b.open ? `linear-gradient(to right, transparent, ${toneBg[b.tone]} 45%)` : toneBg[b.tone], color: '#f2ede2', textAlign: 'left', padding: '0 8px', fontFamily: 'var(--f-mono)', fontSize: 10.5, letterSpacing: '.04em', whiteSpace: 'nowrap', overflow: 'visible', cursor: 'none', display: 'flex', alignItems: 'center' }}>
+                  style={{ position: 'absolute', left: pct(b.from), width: `calc(${pct(b.to - b.from)} - 2px)`, top: 8 + b.lane * lh, height: lh - 6, background: b.open ? `linear-gradient(to right, transparent, ${toneBg[b.tone]} 45%)` : toneBg[b.tone], color: '#fafaf8', textAlign: 'left', padding: '0 8px', fontFamily: 'var(--f-mono)', fontSize: 10.5, letterSpacing: '.04em', whiteSpace: 'nowrap', overflow: 'visible', cursor: 'none', display: 'flex', alignItems: 'center' }}>
                   <span style={!b.open && b.to - b.from < 8 ? { position: 'absolute', left: '100%', marginLeft: 6, color: 'var(--ink)' } : b.open ? { marginLeft: 'auto' } : undefined}>
                     {b.label}
                   </span>

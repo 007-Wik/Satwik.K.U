@@ -18,10 +18,12 @@ import gee from '@/assets/tech/google-earth-engine.png';
 import earthPro from '@/assets/tech/google-earth-pro.png';
 import metashape from '@/assets/tech/agisoft-metashape.png';
 import ansys from '@/assets/tech/ansys.png';
-import python from '@/assets/tech/python.png';
-import colab from '@/assets/tech/google-colab.png';
-import javascript from '@/assets/tech/javascript.png';
-import rstudio from '@/assets/tech/rstudio.png';
+
+const studyFigs = import.meta.glob('@/assets/studies/*.webp', { eager: true, import: 'default' }) as Record<string, string>;
+const fig = (name: string, caption: string) => ({ src: Object.entries(studyFigs).find(([k]) => k.endsWith(`/${name}.webp`))![1], caption });
+
+// Present once a solidworks.(png|svg|webp) file is placed in src/assets/tech.
+const solidworks = Object.values(import.meta.glob('@/assets/tech/solidworks.{png,svg,webp}', { eager: true, import: 'default' }) as Record<string, string>)[0];
 
 export const contact = {
   email: 'satwikudupi@gmail.com', // professional · also Pravaha Tattva Solutions
@@ -29,8 +31,9 @@ export const contact = {
   phone: '+919834300849',
   whatsapp: "https://wa.me/919834300849?text=Hi%20Satwik,%20I'm%20interested%20in%20your%20GIS/Hydrology%20work",
   linkedin: 'https://www.linkedin.com/in/satwik-udupi-37304a231',
-  github: 'https://github.com/Satwik-1234',
-  github2: 'https://github.com/007-Wik',
+  github: 'https://github.com/Satwik-1234', // personal research
+  github2: 'https://github.com/007-Wik', // Pravaha Tattva consulting — company page only
+  githubCccss: 'https://github.com/satwikcccss-crypto', // CCCSS, Shivaji University (JRF work)
   instagram: 'https://www.instagram.com/007_wik',
   form: 'https://forms.gle/SCyQeFigrgsPft9D9',
   place: 'Karad, Maharashtra, India',
@@ -49,13 +52,6 @@ export const maps = [
 ];
 export const mapById = (id: string) => maps.find((m) => m.id === id)!;
 
-export const stats = [
-  { v: 18.26, d: 2, suffix: ' m', label: 'Peak downstream flood depth modelled — Koyna overtopping' },
-  { v: 66000, d: 0, suffix: ' m³/s', label: 'Peak breach discharge, simulated in HEC-RAS 2D' },
-  { v: 30, d: 0, suffix: ' yrs', label: 'Of river-channel change mapped on the lower Panchganga' },
-  { v: 23, d: 0, suffix: '', label: 'Certifications — UNESCO, FAO, ISRO-IIRS, Esri, GSI, UNDP' },
-];
-
 export const plates = [
   {
     id: 'koyna',
@@ -70,10 +66,16 @@ export const plates = [
       'The spillway proved inadequate for PMP-driven floods. Reservoir levels approached 657 m (max 661.3 m); a breach peaks above 66,000 m³/s and drives 18+ m of water through the Krishna valley.',
     spec: [
       ['Models', 'HEC-HMS (PMF hydrographs, reservoir routing) → HEC-RAS 2D (breach & inundation)'],
-      ['Data', 'IMD rainfall & gauges · PMP estimates · SRTM GL1 DEM · Globecover v200'],
+      ['Data', 'IMD rainfall & gauges · PMP estimates · SRTM GL1 DEM · ESA WorldCover 10 m'],
       ['Outputs', 'PMF hydrographs (1-2-3 day) · inundation & depth maps · spillway-expansion proposal · EAP inputs'],
     ] as [string, string][],
     maps: ['controlled', 'overtop'],
+    figures: [
+      fig('koyna-pmf-hydrographs', 'PMF inflow hydrographs — physical and statistical methods'),
+      fig('koyna-reservoir-routing', 'Reservoir routing of the PMP flood in HEC-HMS'),
+      fig('koyna-overtopping-velocity', 'Overtopping failure — maximum velocity'),
+      fig('koyna-overtopping-wse', 'Overtopping failure — maximum water-surface elevation'),
+    ],
   },
   {
     id: 'mula',
@@ -92,6 +94,12 @@ export const plates = [
       ['Outputs', 'Flood Risk Index map · inundation extents per return period'],
     ] as [string, string][],
     maps: ['risk'],
+    figures: [
+      fig('mula-floodplain', 'Floodplain map with the HEC-RAS geometry'),
+      fig('mula-inundation', 'Flood inundation classes'),
+      fig('mula-elevation', 'Elevation classes'),
+      fig('mula-lulc', 'Land use / land cover'),
+    ],
   },
   {
     id: 'panch',
@@ -110,6 +118,12 @@ export const plates = [
       ['Outputs', 'Erosion–accretion hotspot maps · soil-loss class map'],
     ] as [string, string][],
     maps: ['soil'],
+    figures: [
+      fig('panch-bend-shifts', 'Bends and shifts of the river, 1994 against 2024'),
+      fig('panch-erosion-accretion', 'Erosion and accretion along the channel'),
+      fig('panch-r-factor', 'RUSLE rainfall erosivity factor'),
+      fig('panch-soil-loss-index', 'Soil-loss index'),
+    ],
   },
 ];
 
@@ -212,43 +226,45 @@ export const pravahaProjects: PvProject[] = [
 
 
 /* ── Software & languages ── */
-export const drivers = [
-  { name: 'HEC-RAS', logo: hecRas, use: '1D/2D hydraulics, dam-break' },
-  { name: 'HEC-HMS', logo: hecHms, use: 'Rainfall–runoff, reservoir routing' },
-  { name: 'ArcGIS Pro', logo: arcgisPro, use: 'Spatial analysis & cartography' },
-  { name: 'ArcMap', logo: arcmap, use: 'Thematic mapping' },
-  { name: 'ArcGIS Online', logo: arcgisOnline, use: 'Web maps & sharing' },
-  { name: 'QGIS', logo: qgis, use: 'Open-source GIS' },
-  { name: 'Google Earth Engine', logo: gee, use: 'Cloud remote sensing' },
-  { name: 'Google Earth Pro', logo: earthPro, use: 'Imagery & digitising' },
-  { name: 'Agisoft Metashape', logo: metashape, use: 'UAV photogrammetry' },
-  { name: 'ANSYS', logo: ansys, use: 'CFD & FEA' },
-  { name: 'Python', logo: python, use: 'Geospatial & data pipelines' },
-  { name: 'JavaScript', logo: javascript, use: 'Earth Engine, web' },
-  { name: 'RStudio', logo: rstudio, use: 'Statistics' },
-  { name: 'Google Colab', logo: colab, use: 'Reproducible notebooks' },
-];
-
-export const arsenal = [
-  { name: 'Languages', items: ['Python', 'R', 'JavaScript', 'TypeScript', 'HTML5', 'CSS3'] },
-  { name: 'Environments', items: ['Jupyter', 'Google Colab', 'VS Code', 'RStudio', 'MATLAB', 'Arduino', 'Raspberry Pi'] },
-  { name: 'Data science & ML', items: ['NumPy', 'Pandas', 'Matplotlib', 'Plotly', 'scikit-learn', 'TensorFlow', 'Keras', 'PyTorch', 'OpenCV'] },
-  { name: 'GIS & remote sensing', items: ['QGIS', 'ArcGIS Pro', 'ArcGIS', 'Google Earth Engine', 'Google Earth Pro', 'ERDAS IMAGINE', 'GeoPandas', 'Rasterio', 'GDAL', 'GRASS GIS', 'Leaflet', 'Mapbox'] },
-  { name: 'Photogrammetry & UAV', items: ['Agisoft Metashape', 'WebODM', 'DroneDeploy', 'Pix4D', 'CloudCompare'] },
-  { name: 'Hydraulics & hydrology', items: ['HEC-RAS', 'HEC-HMS', 'RAS Mapper', 'SWAT', 'MIKE'] },
-  { name: 'Simulation & CAD', items: ['ANSYS', 'OpenFOAM', 'SimScale', 'SolidWorks', 'COMSOL', 'AutoCAD'] },
-  { name: 'Design & imagery', items: ['Canva', 'Adobe Lightroom', 'Snapseed'] },
-];
-
-export const skillDomains = [
-  { name: 'Hydrological modelling', text: 'Rainfall–runoff analysis, peak-discharge estimation and watershed response modelling.', tags: ['HEC-HMS', 'SCS-CN', 'Unit hydrograph'] },
-  { name: 'Flood inundation mapping', text: 'Floodplain delineation, depth–velocity analysis, dam-break simulation and risk-zone classification.', tags: ['HEC-RAS', 'Dam break', 'Floodplain'] },
-  { name: 'GIS & remote sensing', text: 'Spatial analysis, LULC classification, multi-temporal change detection and thematic cartography.', tags: ['ArcGIS Pro', 'QGIS', 'GEE'] },
-  { name: 'Photogrammetry', text: 'UAV surveys, orthomosaics, DSM/DTM creation, volumetric analysis and contour mapping.', tags: ['Metashape', 'Drone survey', 'DSM'] },
-  { name: 'CAD & design', text: '2D/3D modelling, technical drafting and engineering documentation.', tags: ['SolidWorks', 'AutoCAD', '3D modelling'] },
-  { name: 'CFD & simulation', text: 'Flow analysis, thermal simulation and design optimisation.', tags: ['ANSYS', 'Flow Sim', 'FEA'] },
-  { name: 'Programming', text: 'Python automation, geospatial scripting, data pipelines and web development.', tags: ['Python', 'JavaScript', 'R'] },
-  { name: 'Statistical modelling', text: 'Trend analysis, regression, environmental analytics and prediction.', tags: ['RStudio', 'Regression', 'Time series'] },
+/** Toolbox: software grouped by the work it does. `note` lists only things corroborated elsewhere on the site. */
+export const benches: { name: string; tools: { name: string; logo?: string; use: string }[]; note?: string }[] = [
+  {
+    name: 'Hydraulics & hydrology',
+    tools: [
+      { name: 'HEC-RAS', logo: hecRas, use: '1D/2D hydraulics, dam-break' },
+      { name: 'HEC-HMS', logo: hecHms, use: 'Rainfall–runoff, reservoir routing' },
+    ],
+    note: 'With — RAS Mapper',
+  },
+  {
+    name: 'SAR & remote sensing',
+    tools: [
+      { name: 'Google Earth Engine', logo: gee, use: 'Sentinel-1 SAR flood mapping, RUSLE' },
+      { name: 'Google Earth Pro', logo: earthPro, use: 'Imagery & digitising' },
+    ],
+    note: 'Imagery — Sentinel-1 SAR · Sentinel-2 · Landsat 5–9',
+  },
+  {
+    name: 'GIS & cartography',
+    tools: [
+      { name: 'ArcGIS Pro', logo: arcgisPro, use: 'Spatial analysis & cartography' },
+      { name: 'ArcMap', logo: arcmap, use: 'Thematic mapping' },
+      { name: 'ArcGIS Online', logo: arcgisOnline, use: 'Web maps & sharing' },
+      { name: 'QGIS', logo: qgis, use: 'Open-source GIS' },
+    ],
+  },
+  {
+    name: 'Photogrammetry',
+    tools: [{ name: 'Agisoft Metashape', logo: metashape, use: 'UAV imagery to DSM & orthomosaic' }],
+  },
+  {
+    name: 'Simulation & CAD',
+    tools: [
+      { name: 'ANSYS', logo: ansys, use: 'Structural, thermal & explicit dynamics' },
+      { name: 'SolidWorks', logo: solidworks, use: 'Part & assembly modelling' },
+    ],
+    note: 'Also — Siemens NX',
+  },
 ];
 
 export const spoken = ['English', 'Hindi', 'Marathi', 'Kannada'];
@@ -291,19 +307,14 @@ export const pravahaNow = [
   { k: 'Data analysis', v: 'Cleaning, statistics and visual analytics for hydrological and field datasets.' },
 ];
 
+/** Card text below is taken from the repository's own README. */
 export const hydrocastRepo = {
-  id: 'hydrocast', name: 'CCCSS-SUK-Panchganga_Hydrocast', repoSlug: 'satwikcccss-crypto/CCCSS-SUK-Panchganga_Hydrocast',
-  title: 'HydroCast — operational flood forecasting', category: 'Flood forecasting', language: 'Python', languageColor: '#3B82F6',
-  summary: 'Real-time flood early-warning for the 2,140 km² Panchganga basin: 90-hour ECMWF-driven forecasts, HEC-HMS runoff, WRD-anchored rating curves, live IoT sensing, ML recalibration and Telegram alerts — with a Next.js dashboard.',
-  algorithm: 'SCS-CN → SCS unit hydrograph → Muskingum routing; PCHIP rating curves; Levenberg–Marquardt recalibration',
-  dataInputs: 'ECMWF IFS HRES 9 km via Open-Meteo (18 gauges), ThingSpeak ultrasonic stage, Maharashtra WRD stage–discharge sheets',
-  deliverables: '90 h stage & discharge hydrographs, peak-arrival windows (±2 h), 6-level alerts, public API and dashboard',
-  codeSnippet: `if is_rajaram:
-    anchors = PchipInterpolator(RAJARAM_ANCHORS_STAGE, RAJARAM_ANCHORS_Q)
-elif is_shivaji:
-    anchors = PchipInterpolator(SHIVAJI_ANCHORS_STAGE, SHIVAJI_ANCHORS_Q)
-# PCHIP guarantees dQ/dh > 0 — a monotonic rating curve by construction`,
-  cloneCmd: 'git clone https://github.com/satwikcccss-crypto/CCCSS-SUK-Panchganga_Hydrocast.git',
+  id: 'hydrocast', name: 'CCCSS-SUK-Panchganga_Hydrocast',
+  title: 'HydroCast — flood early warning', category: 'Flood forecasting',
+  summary: 'An operational flood early-warning platform for the 1,837 km² Panchganga catchment in Kolhapur district.',
+  method: 'SCS-CN losses and SCS unit hydrographs across 9 sub-basins · Muskingum–Cunge routing · monotonic PCHIP rating curves from WRD cross-sections at Rajaram Weir and Shivaji Bridge',
+  data: 'ECMWF IFS HRES 90-hour rainfall forecast via Open-Meteo · ultrasonic river-level sensor at Shivaji Bridge over ThingSpeak',
+  output: 'Stage forecasts, CWC alert categories, a control-room dashboard and Telegram alerts',
   url: 'https://github.com/satwikcccss-crypto/CCCSS-SUK-Panchganga_Hydrocast',
 };
 

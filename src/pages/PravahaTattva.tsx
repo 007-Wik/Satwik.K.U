@@ -4,9 +4,8 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import AtlasShell from '@/atlas/AtlasShell';
 import Engagements from '@/atlas/sections/Engagements';
-import { LightboxProvider, MaskLines, PlateHead, Reveal, pressable, useLightbox } from '@/atlas/ui';
-import { contact, mapById, pravahaNow } from '@/data/portfolio';
-import { HYDROCAST_LINKS } from '@/lib/hydrocast';
+import { LightboxProvider, MaskLines, PlateHead, Reveal } from '@/atlas/ui';
+import { contact, pravahaNow } from '@/data/portfolio';
 import logo from '@/assets/pravaha-logo.png';
 import floodplainImg from '@/assets/services/floodplain-mapping.webp';
 import rainfallRunoffImg from '@/assets/services/rainfall-runoff.webp';
@@ -41,7 +40,7 @@ const Services = () => {
   const [i, setI] = useState(0);
   const s = services[i];
   return (
-    <section id="services" className="a-section" style={{ background: 'rgba(242,237,226,.9)' }}>
+    <section id="services" className="a-section" style={{ background: 'rgba(250,250,248,.9)' }}>
       <div className="a-wrap">
         <PlateHead n="03" label="Services" right="Legend of capabilities" />
         <h2 className="a-h2" style={{ marginBottom: 'clamp(36px,5vw,70px)' }}>
@@ -74,32 +73,6 @@ const Services = () => {
   );
 };
 
-const Work = () => {
-  const { open } = useLightbox();
-  const ids = ['overtop', 'risk', 'soil'];
-  const labels = ['Dam-break inundation', 'Flood-risk zonation', 'Erosion & soil loss'];
-  return (
-    <section id="projects" className="a-section" style={{ background: 'rgba(232,225,208,.92)' }}>
-      <div className="a-wrap">
-        <PlateHead n="04" label="Recent deliverables" right="Sample sheets" />
-        <h2 className="a-h2" style={{ marginBottom: 'clamp(36px,5vw,70px)' }}>
-          <MaskLines lines={[<>Sheets we’ve</>, <><span className="a-em">put our name on.</span></>]} />
-        </h2>
-        <div className="pw-grid" style={{ display: 'grid', gap: 'clamp(18px,2.4vw,34px)' }}>
-          {ids.map((id, k) => (
-            <Reveal key={id} delay={k * 0.08}>
-              <div className="a-plate" data-cursor="Open" aria-label={`Open map: ${mapById(id).title}`} {...pressable(() => open(id))} style={{ cursor: 'none' }}><img src={mapById(id).src} alt={mapById(id).title} loading="lazy" /></div>
-              <div className="a-caption"><span>{labels[k]}</span><span>{mapById(id).tool}</span></div>
-            </Reveal>
-          ))}
-        </div>
-        <Reveal><p className="a-lede" style={{ marginTop: 48, color: 'var(--ink)' }}>Government and institutional engagements are delivered under confidentiality; references and method statements are available on request.</p></Reveal>
-      </div>
-      <style>{`.pw-grid{grid-template-columns:1fr}@media(min-width:800px){.pw-grid{grid-template-columns:repeat(3,1fr)}}`}</style>
-    </section>
-  );
-};
-
 const PravahaTattva = () => (
   <>
     <Helmet>
@@ -107,16 +80,16 @@ const PravahaTattva = () => (
       <meta name="description" content="Pravaha Tattva Solutions: flood and dam-break modelling (HEC-RAS), watershed hydrology (HEC-HMS), GIS, remote sensing, UAV mapping and CFD consulting from Karad, Maharashtra." />
     </Helmet>
     <AtlasShell variant="company"
-      nav={[{ label: 'Engagements', href: '#engagements' }, { label: 'Services', href: '#services' }, { label: 'Sheets', href: '#projects' }, { label: 'Process', href: '#process' }, { label: 'Contact', href: '#contact' }]}
+      nav={[{ label: 'Engagements', href: '#engagements' }, { label: 'Services', href: '#services' }, { label: 'Process', href: '#process' }, { label: 'Contact', href: '#contact' }]}
       cta={{ label: 'Portfolio', to: '/' }}
       brand={<><img src={logo} alt="" style={{ height: 26, width: 'auto' }} /><span>Pravaha Tattva</span></>}>
       <LightboxProvider>
         {/* Hero */}
         <section style={{ minHeight: '100svh', display: 'grid', alignItems: 'center', padding: '110px 0 60px', position: 'relative' }}>
-          <div aria-hidden="true" style={{ position: 'absolute', inset: 0, pointerEvents: 'none', background: 'radial-gradient(ellipse 62% 64% at 26% 54%, rgba(242,237,226,.9), rgba(242,237,226,.5) 58%, rgba(242,237,226,0))' }} />
+          <div aria-hidden="true" style={{ position: 'absolute', inset: 0, pointerEvents: 'none', background: 'radial-gradient(ellipse 62% 64% at 26% 54%, rgba(250,250,248,.9), rgba(250,250,248,.5) 58%, rgba(250,250,248,0))' }} />
           <div className="a-wrap" style={{ position: 'relative' }}>
             <div className="a-label" style={{ marginBottom: 28, display: 'flex', gap: 14, flexWrap: 'wrap' }}>
-              <span>Geospatial & hydrological solutions</span><span style={{ color: 'var(--signal)' }}>●</span><span>Karad, Maharashtra</span>
+              <span>Pravaha — flow</span><span style={{ color: 'var(--signal)' }}>●</span><span>Tattva — principle</span><span style={{ color: 'var(--signal)' }}>●</span><span>Karad, Maharashtra</span>
             </div>
             <h1 className="a-display" style={{ fontSize: 'clamp(3rem,10.5vw,10.5rem)' }}>
               <MaskLines immediate delay={0.1} lines={[<>Pravaha</>, <><span className="a-em">Tattva</span> Solutions</>]} />
@@ -129,11 +102,15 @@ const PravahaTattva = () => (
               <a className="a-btn solid" href={contact.form} target="_blank" rel="noopener noreferrer" data-cursor="Quote"><span>Start a project ↗</span></a>
               <a className="a-btn" href="#services" style={{ background: 'var(--paper)' }}><span>Explore services ↓</span></a>
             </motion.div>
+            <motion.p className="a-label" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5, duration: 1 }} style={{ marginTop: 'clamp(40px,7vh,80px)', maxWidth: 520, lineHeight: 1.9 }}>
+              The river behind this page is computed from a stream function, so it conserves mass · your cursor is a{' '}
+              <span style={{ color: 'var(--signal)' }}>bridge pier</span> · scroll to raise the stage past bankfull
+            </motion.p>
           </div>
         </section>
 
         {/* Statement */}
-        <section className="a-section" style={{ background: 'rgba(242,237,226,.9)' }}>
+        <section className="a-section" style={{ background: 'rgba(250,250,248,.9)' }}>
           <div className="a-wrap" style={{ display: 'grid', gap: 40 }}>
             <PlateHead n="00" label="The studio" right="Founded by Satwik K. Udupi" />
             <div className="st-grid" style={{ display: 'grid', gap: 40 }}>
@@ -149,7 +126,7 @@ const PravahaTattva = () => (
         </section>
 
         {/* Current work */}
-        <section className="a-section" style={{ background: 'rgba(232,225,208,.92)' }}>
+        <section className="a-section" style={{ background: 'rgba(240,240,236,.92)' }}>
           <div className="a-wrap">
             <PlateHead n="00b" label="On the desk now" right="Current engagements" />
             <div className="now-grid" style={{ display: 'grid', gap: 0 }}>
@@ -169,25 +146,11 @@ const PravahaTattva = () => (
 
         <Engagements />
         <Services />
-        <Work />
-
-        {/* Hydrocast */}
-        <section className="a-section" style={{ background: '#0d1a45', color: '#f2ede2' }}>
-          <div className="a-wrap" style={{ display: 'grid', gap: 28 }}>
-            <div className="a-label" style={{ color: '#c99a1c' }}>Research system · Shivaji University · DST-SERB</div>
-            <h2 className="a-h2" style={{ color: '#f2ede2' }}><MaskLines lines={[<>HydroCast —</>, <span key="x" style={{ fontStyle: 'italic', color: '#c99a1c' }}>flood prediction,</span>, <>basin by basin.</>]} /></h2>
-            <p style={{ fontSize: 'clamp(1.1rem,1.6vw,1.35rem)', maxWidth: '52ch', color: 'rgba(242,237,226,.78)' }}>The operational flood-forecasting system for the Panchganga basin: weather-model rainfall, live IoT river sensing and HEC-HMS hydrology become 90-hour stage forecasts and alert levels, refreshed every six hours.</p>
-            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-              <Link to="/#hydrocast" className="a-btn" style={{ color: '#f2ede2', borderColor: '#f2ede2' }} data-cursor="Open"><span>See the live forecast →</span></Link>
-              <a className="a-btn" href={HYDROCAST_LINKS.dashboard} target="_blank" rel="noopener noreferrer" style={{ color: '#f2ede2', borderColor: '#f2ede2' }} data-cursor="Live"><span>Live dashboard ↗</span></a>
-            </div>
-          </div>
-        </section>
 
         {/* Process */}
-        <section id="process" className="a-section" style={{ background: 'rgba(242,237,226,.9)' }}>
+        <section id="process" className="a-section" style={{ background: 'rgba(250,250,248,.9)' }}>
           <div className="a-wrap">
-            <PlateHead n="05" label="How we work" right="Four stages" />
+            <PlateHead n="04" label="How we work" right="Four stages" />
             <div className="pr-grid" style={{ display: 'grid', gap: 0 }}>
               {process.map(([n, t, d], k) => (
                 <Reveal key={n} delay={k * 0.08}>
@@ -204,9 +167,9 @@ const PravahaTattva = () => (
         </section>
 
         {/* Contact */}
-        <section id="contact" className="a-section" style={{ background: 'rgba(232,225,208,.92)' }}>
+        <section id="contact" className="a-section" style={{ background: 'rgba(240,240,236,.92)' }}>
           <div className="a-wrap">
-            <div className="a-label" style={{ marginBottom: 24 }}>06 — Commission a study</div>
+            <div className="a-label" style={{ marginBottom: 24 }}>05 — Commission a study</div>
             <h2 className="a-display" style={{ fontSize: 'clamp(3rem,9.5vw,9.5rem)' }}><MaskLines lines={[<>Tell us the</>, <>river. <span className="a-em">We’ll map it.</span></>]} /></h2>
             <Reveal>
               <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', margin: '48px 0 40px' }}>

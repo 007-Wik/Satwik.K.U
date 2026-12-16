@@ -1,53 +1,66 @@
-import { arsenal, drivers, spoken } from '@/data/portfolio';
+import { benches, spoken } from '@/data/portfolio';
 import { MaskLines, PlateHead, Reveal } from '../ui';
 
+const count = benches.reduce((n, b) => n + b.tools.length, 0);
+
 const Toolbox = () => (
-  <section id="toolbox" className="a-section" style={{ background: 'rgba(232,225,208,.92)' }}>
+  <section id="toolbox" className="a-section" style={{ background: 'rgba(240,240,236,.94)' }}>
     <div className="a-wrap">
-      <PlateHead n="07" label="Toolbox" right="Software · languages · skills" />
+      <PlateHead n="09" label="Toolbox" right={`${count} instruments · ${benches.length} benches`} />
       <h2 className="a-h2" style={{ marginBottom: 'clamp(36px,5vw,70px)' }}>
         <MaskLines lines={[<>The instruments</>, <>on <span className="a-em">my desk.</span></>]} />
       </h2>
 
-      {/* Daily drivers — with logos */}
-      <div className="a-label" style={{ marginBottom: 14 }}>Daily drivers</div>
-      <div className="drv-grid" style={{ display: 'grid', borderTop: '1px solid var(--rule-strong)', borderLeft: '1px solid var(--rule)' }}>
-        {drivers.map((d, i) => (
-          <Reveal key={d.name} delay={(i % 4) * 0.05}>
-            <div className="drv" style={{ padding: '22px 20px 20px', borderRight: '1px solid var(--rule)', borderBottom: '1px solid var(--rule)', height: '100%', background: 'rgba(249,246,239,.55)' }}>
-              <div style={{ height: 46, display: 'flex', alignItems: 'center', marginBottom: 14 }}>
-                <img src={d.logo} alt="" loading="lazy" style={{ maxHeight: 44, maxWidth: '78%', width: 'auto', objectFit: 'contain', mixBlendMode: 'multiply' }} />
-              </div>
-              <div style={{ fontWeight: 600 }}>{d.name}</div>
-              <div className="a-label" style={{ marginTop: 4, lineHeight: 1.6 }}>{d.use}</div>
+      {benches.map((b, k) => (
+        <Reveal key={b.name} delay={0.04}>
+          <div className="tb-row">
+            <div className="tb-head">
+              <div className="a-label" style={{ color: 'var(--signal)' }}>Bench {String(k + 1).padStart(2, '0')}</div>
+              <h3 className="a-h3" style={{ fontSize: 'clamp(1.5rem,2.2vw,2rem)', margin: '8px 0 14px' }}>{b.name}</h3>
+              {b.note && <p className="a-label" style={{ lineHeight: 1.9, letterSpacing: '.08em' }}>{b.note}</p>}
             </div>
-          </Reveal>
-        ))}
-      </div>
+            <div className="tb-cells">
+              {b.tools.map((t) => (
+                <div className="tb-cell" key={t.name}>
+                  <div className="tb-logo">
+                    {t.logo ? <img src={t.logo} alt="" /> : <span className="tb-word">{t.name}</span>}
+                  </div>
+                  <div className="tb-name">{t.name}</div>
+                  <div className="a-label" style={{ marginTop: 5, lineHeight: 1.6, letterSpacing: '.08em' }}>{t.use}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+      ))}
+      <div className="a-rule" />
 
-      {/* Full arsenal */}
-      <div className="a-label" style={{ margin: 'clamp(60px,8vw,110px) 0 18px' }}>Full arsenal</div>
-      <div className="ars-grid" style={{ display: 'grid', gap: '34px 40px' }}>
-        {arsenal.map((g, i) => (
-          <Reveal key={g.name} delay={(i % 4) * 0.05}>
-            <div className="a-label" style={{ borderTop: '1px solid var(--rule-strong)', paddingTop: 14, marginBottom: 14, color: 'var(--ink)' }}>{g.name}</div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>{g.items.map((t) => <span className="a-tag" key={t}>{t}</span>)}</div>
-          </Reveal>
-        ))}
-      </div>
-
-      <div style={{ marginTop: 40, display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap' }}>
-        <span className="a-label" style={{ color: 'var(--ink)' }}>Spoken languages</span>
-        {spoken.map((l) => <span className="a-tag" key={l}>{l}</span>)}
-      </div>
+      <Reveal>
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', marginTop: 'clamp(28px,4vw,44px)' }}>
+          <span className="a-label" style={{ color: 'var(--ink)', marginRight: 6 }}>Speaks</span>
+          {spoken.map((l) => <span className="a-tag" key={l}>{l}</span>)}
+        </div>
+      </Reveal>
     </div>
     <style>{`
-      .drv-grid{grid-template-columns:1fr 1fr}
-      .ars-grid{grid-template-columns:1fr}
-      .dom-row{grid-template-columns:1fr}
-      @media(min-width:760px){.drv-grid{grid-template-columns:repeat(3,1fr)}.ars-grid{grid-template-columns:repeat(2,1fr)}}
-      @media(min-width:1100px){.drv-grid{grid-template-columns:repeat(5,1fr)}.ars-grid{grid-template-columns:repeat(4,1fr)}.dom-row{grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr)}}
-      .drv:hover img{filter:none}
+      .tb-row{display:grid;grid-template-columns:1fr;border-top:1px solid var(--rule-strong)}
+      .tb-head{padding:22px 0 18px}
+      .tb-cells{display:grid;grid-template-columns:1fr 1fr;border-left:1px solid var(--rule)}
+      .tb-cell{position:relative;padding:22px 20px 24px;border-right:1px solid var(--rule);border-top:1px solid var(--rule);background:var(--paper-light);transition:background .35s}
+      .tb-cell::before{content:'';position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--signal);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+      .tb-cell:hover{background:var(--paper)}
+      .tb-cell:hover::before{transform:scaleX(1)}
+      .tb-logo{height:52px;display:flex;align-items:center;margin-bottom:18px}
+      .tb-logo img{max-height:44px;max-width:132px;width:auto;object-fit:contain;mix-blend-mode:multiply;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+      .tb-cell:hover .tb-logo img{transform:translateY(-3px)}
+      .tb-word{font-family:var(--f-sans);font-weight:800;font-size:19px;letter-spacing:.04em;text-transform:uppercase}
+      .tb-name{font-weight:600;font-size:16px;letter-spacing:-.005em}
+      @media(min-width:700px){.tb-cells{grid-template-columns:repeat(4,1fr)}}
+      @media(min-width:1000px){
+        .tb-row{grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(24px,3vw,56px)}
+        .tb-head{padding:26px 0 30px}
+        .tb-cell{border-top:0}
+      }
     `}</style>
   </section>
 );

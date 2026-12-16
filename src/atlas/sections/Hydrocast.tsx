@@ -34,13 +34,12 @@ const Stat = ({ k, v, tone, sub }: { k: string; v: string; tone?: string; sub?: 
 
 const facts: [string, string][] = [
   ['Project', 'DST-SERB research · IoT & geoinformatics flood monitoring and prediction · CCCSS, Shivaji University'],
-  ['Basin', '2,140 km² Panchganga catchment · 9 subbasins · 18 rain gauges'],
+  ['Basin', '1,837 km² Panchganga catchment · 9 sub-basins'],
   ['Forecast', 'ECMWF IFS HRES 9 km via Open-Meteo · 90 h ahead · every 6 h'],
-  ['Hydrology', 'SCS-CN → SCS unit hydrograph → Muskingum routing (HEC-HMS 4.x)'],
+  ['Hydrology', 'SCS-CN → SCS unit hydrograph → Muskingum–Cunge routing (HEC-HMS 4.x)'],
   ['Stage', 'WRD-anchored PCHIP rating curves · Shivaji Bridge & Rajaram K.T. Weir'],
   ['Sensing', 'Live ultrasonic level at Shivaji Bridge via ThingSpeak · ML recalibration'],
   ['Alerts', '6-level ladder · Telegram bulletins to district control room'],
-  ['Stack', 'Python · FastAPI · Next.js 14 · PostGIS / Supabase · GitHub Actions'],
 ];
 
 const Hydrocast = () => {
@@ -60,7 +59,7 @@ const Hydrocast = () => {
   const first = index?.[index.length - 1], latest = index?.[0];
 
   return (
-    <section id="hydrocast" className="a-section" style={{ background: 'rgba(232,225,208,.92)' }}>
+    <section id="hydrocast" className="a-section" style={{ background: 'rgba(240,240,236,.92)' }}>
       <div className="a-wrap">
         <PlateHead n="04" label="HydroCast · operational flood forecasting" right="Panchganga river basin" />
         <div style={{ display: 'grid', gap: 'clamp(28px,5vw,80px)' }} className="hc-grid">

@@ -31,7 +31,7 @@ const App = () => {
           <Sonner />
           <BrowserRouter>
             <ScrollManager />
-            <Suspense fallback={<div style={{ minHeight: '100vh', background: '#f2ede2' }} />}>
+            <Suspense fallback={<div style={{ minHeight: '100vh', background: '#fafaf8' }} />}>
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/pravaha-tattva" element={<PravahaTattva />} />

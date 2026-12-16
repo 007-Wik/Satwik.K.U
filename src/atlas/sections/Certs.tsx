@@ -8,9 +8,9 @@ const Certs = () => {
   const [f, setF] = useState<string>('all');
   const list = certificationsFull.filter((c) => f === 'all' || c.category === f);
   return (
-    <section id="certs" className="a-section" style={{ background: 'rgba(232,225,208,.92)' }}>
+    <section id="certs" className="a-section" style={{ background: 'rgba(240,240,236,.92)' }}>
       <div className="a-wrap">
-        <PlateHead n="09" label="Certifications" right={`${certificationsFull.length} credentials`} />
+        <PlateHead n="10" label="Certifications" right={`${certificationsFull.length} credentials`} />
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'end', gap: 30, flexWrap: 'wrap', marginBottom: 'clamp(26px,4vw,50px)' }}>
           <h2 className="a-h2"><MaskLines lines={[<>Always</>, <><span className="a-em">still learning.</span></>]} /></h2>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>

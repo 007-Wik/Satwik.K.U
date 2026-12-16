@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import Lenis from 'lenis';
 import Intro from './Intro';
 import ContourField from './ContourField';
+import FlowField from './FlowField';
 import '@/styles/atlas.css';
 
 export const lenisRef: { current: Lenis | null } = { current: null };
@@ -16,7 +17,7 @@ interface ShellProps {
   cta: { label: string; to: string };
 }
 
-const COMPANY = { ink: '#0d1a45', water: '#213ba3', wash: '#c3cff2', signal: '#c99a1c' };
+const COMPANY = { ink: '#0d1a45', water: '#213ba3', signal: '#c99a1c' };
 
 export default function AtlasShell({ children, variant = 'personal', nav, brand, cta }: ShellProps) {
   const cursorRef = useRef<HTMLDivElement>(null);
@@ -70,7 +71,7 @@ export default function AtlasShell({ children, variant = 'personal', nav, brand,
       const p = Math.min(1, window.scrollY / max);
       if (fillRef.current) fillRef.current.style.height = `${p * 100}%`;
       if (bobRef.current) bobRef.current.style.bottom = `${p * 100}%`;
-      if (readoutRef.current) readoutRef.current.textContent = (p * 18.26).toFixed(1);
+      if (readoutRef.current) readoutRef.current.textContent = String(Math.round(p * 100));
     };
     window.addEventListener('pointermove', move, { passive: true });
     document.addEventListener('mouseover', over);
@@ -90,7 +91,7 @@ export default function AtlasShell({ children, variant = 'personal', nav, brand,
     <div className={`atlas ${isCompany ? 'is-company' : ''}`}>
       <a href="#main" className="a-skip">Skip to content</a>
       {!isCompany && <Intro />}
-      <ContourField {...(isCompany ? { ink: COMPANY.ink, water: COMPANY.water, wash: COMPANY.wash, signal: COMPANY.signal } : {})} />
+      {isCompany ? <FlowField water={COMPANY.water} signal={COMPANY.signal} ink={COMPANY.ink} /> : <ContourField />}
       <div className="a-cursor" ref={cursorRef}><span ref={labelRef} /></div>
 
       <header className="a-bar">
@@ -122,9 +123,9 @@ export default function AtlasShell({ children, variant = 'personal', nav, brand,
       )}
 
       <aside className="a-gauge" aria-hidden="true">
-        <span ref={readoutRef}>0.0</span>
+        <span ref={readoutRef}>0</span>
         <div className="tube"><div className="fill" ref={fillRef} /><div className="bob" ref={bobRef} /></div>
-        <span>m</span>
+        <span>%</span>
       </aside>
 
       <main id="main" style={{ position: 'relative', zIndex: 2, ...(colors as object) }}>{children}</main>

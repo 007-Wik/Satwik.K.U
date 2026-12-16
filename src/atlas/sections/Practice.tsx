@@ -23,9 +23,9 @@ const Bullets = ({ items }: { items: string[] }) => (
 );
 
 const Practice = () => (
-  <section id="practice" className="a-section" style={{ background: 'rgba(242,237,226,.9)' }}>
+  <section id="practice" className="a-section" style={{ background: 'rgba(250,250,248,.9)' }}>
     <div className="a-wrap">
-      <PlateHead n="06" label="Practice" right="Experience & education" />
+      <PlateHead n="07" label="Practice" right="Experience & education" />
       <h2 className="a-h2" style={{ marginBottom: 'clamp(40px,6vw,90px)' }}>
         <MaskLines lines={[<>Field, model,</>, <><span className="a-em">deliver.</span></>]} />
       </h2>

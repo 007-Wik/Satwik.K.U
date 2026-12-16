@@ -2,7 +2,7 @@ import { pravahaProjects } from '@/data/portfolio';
 import { MaskLines, PlateHead, Reveal } from '../ui';
 
 const Engagements = () => (
-  <section id="engagements" className="a-section" style={{ background: 'rgba(232,225,208,.92)' }}>
+  <section id="engagements" className="a-section" style={{ background: 'rgba(240,240,236,.92)' }}>
     <div className="a-wrap">
       <PlateHead n="01" label="Project index" right={`${pravahaProjects.length} engagements · 7 repositories`} />
       <h2 className="a-h2" style={{ marginBottom: 'clamp(16px,2vw,28px)' }}>

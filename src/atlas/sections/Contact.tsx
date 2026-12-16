@@ -10,9 +10,9 @@ const Row = ({ k, v, href }: { k: string; v: string; href: string }) => (
 );
 
 const Contact = () => (
-  <section id="contact" className="a-section" style={{ background: 'rgba(242,237,226,.9)' }}>
+  <section id="contact" className="a-section" style={{ background: 'rgba(250,250,248,.9)' }}>
     <div className="a-wrap">
-      <div className="a-label" style={{ marginBottom: 26 }}>10 — Correspondence</div>
+      <div className="a-label" style={{ marginBottom: 26 }}>11 — Correspondence</div>
       <h2 className="a-display" style={{ fontSize: 'clamp(3rem,10vw,10rem)' }}>
         <MaskLines lines={[<>Let’s map</>, <>something <span className="a-em">real.</span></>]} />
       </h2>
@@ -32,8 +32,8 @@ const Contact = () => (
           <Row k="Email · personal" v={contact.emailPersonal} href={`mailto:${contact.emailPersonal}`} />
           <Row k="WhatsApp" v="+91 98343 00849" href={contact.whatsapp} />
           <Row k="LinkedIn" v="satwik-udupi" href={contact.linkedin} />
-          <Row k="GitHub · research" v="Satwik-1234" href={contact.github} />
-          <Row k="GitHub · client work" v="007-Wik" href={contact.github2} />
+          <Row k="GitHub · personal research" v="Satwik-1234" href={contact.github} />
+          <Row k="GitHub · CCCSS, Shivaji University" v="satwikcccss-crypto" href={contact.githubCccss} />
           <Row k="Instagram" v="@007_wik" href={contact.instagram} />
           <div className="a-rule" />
         </Reveal>

@@ -9,7 +9,7 @@ const Atlas = () => {
   const { open } = useLightbox();
   const list = maps.filter((m) => f === 'All' || m.theme === f);
   return (
-    <section id="atlas" className="a-section" style={{ background: 'rgba(242,237,226,.9)' }}>
+    <section id="atlas" className="a-section" style={{ background: 'rgba(250,250,248,.9)' }}>
       <div className="a-wrap">
         <PlateHead n="05" label="The atlas" right={`${maps.length} sheets`} />
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'end', gap: 30, flexWrap: 'wrap', marginBottom: 'clamp(30px,5vw,60px)' }}>

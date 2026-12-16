@@ -109,7 +109,7 @@ interface Props {
 }
 
 export default function ContourField({
-  paper = '#f2ede2', ink = '#0f2236', water = '#1c58a8', wash = '#bcd3ee', signal = '#d8472b',
+  paper = '#fafaf8', ink = '#0f2236', water = '#1c58a8', wash = '#bcd3ee', signal = '#d8472b',
 }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 

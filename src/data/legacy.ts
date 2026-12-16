@@ -316,140 +316,66 @@ export const certificationsFull: { name: string; issuer: string; date: string; s
   { name: "Intermediate Grade Drawing Examination", issuer: "Govt. of Maharashtra", date: "Jul 2016", category: "other" },
 ];
 
+/** Open-method cards. Every line is taken from the repository's own README. */
 export const repositories: any[] = [
   {
-    id: 'rusle-wm',
-    name: 'RUSLE_Western-Maharashtra',
-    repoSlug: 'Satwik-1234/RUSLE_Western-Maharashtra',
-    title: 'RUSLE Catchment Soil Erosion Engine',
-    category: 'Soil Conservation',
-    language: 'Python',
-    languageColor: '#3B82F6',
-    summary: 'Automated 30m spatial erosion modeling integrating rainfall erosivity, soil erodibility, and slope length-steepness factors across Western Maharashtra river basins.',
-    algorithm: 'RUSLE (Renard et al.) + Topo-Hydrological Slope Formulation',
-    dataInputs: 'CHIRPS Daily Rainfall, NBSS&LUP Soil Maps, SRTM 30m DEM, Sentinel-2 NDVI',
-    deliverables: 'Mean Annual Soil Loss (t/ha/yr) GeoTIFFs, Conservation Priority Zonation',
-    codeSnippet: `# Compute LS Factor from DEM slope & catchment area
-slope_rad = np.radians(dem_slope)
-flow_acc_m = flow_accumulation * pixel_size
-ls_factor = np.power(flow_acc_m / 22.13, 0.4) * np.power(np.sin(slope_rad) / 0.0896, 1.3)
-annual_soil_loss = r_factor * k_factor * ls_factor * c_factor * p_factor`,
-    cloneCmd: 'git clone https://github.com/Satwik-1234/RUSLE_Western-Maharashtra.git',
+    id: 'sar-godavari', name: 'Godavari-Flood-Visualization',
+    title: 'Godavari floods from Sentinel-1 SAR', category: 'SAR flood mapping',
+    summary: 'Basin-scale inundation mapping of the September 2024 Godavari floods, using radar to see through the monsoon cloud.',
+    method: 'Sentinel-1 C-band VH amplitude thresholding (below −20 dB) · flooded fraction aggregated from 10 m to 100 m cells so the basin fits inside Earth Engine memory limits',
+    data: 'Sentinel-1 SAR, 9–15 September 2024, against a June 2024 dry baseline',
+    output: 'Inundation extent against permanent water, and flooded area',
+    url: 'https://github.com/Satwik-1234/Godavari-Flood-Visualization',
+  },
+  {
+    id: 'sar-mahad', name: 'Mahad-flood-vizuilization-GEE',
+    title: 'Mahad flood extent from Sentinel-1 SAR', category: 'SAR flood mapping',
+    summary: 'Flood extent of the July 2024 Savitri river event at Mahad, Raigad, mapped through heavy monsoon cloud.',
+    method: 'VH log-ratio change detection (drop beyond −1.25 dB) · absolute water below −18 dB · focal-median speckle filter · SRTM slope mask under 5° to remove hill shadow and layover',
+    data: 'Sentinel-1 GRD (IW mode, VH) · SRTM DEM',
+    output: 'Flood-extent map and a surface-water time series',
+    url: 'https://github.com/Satwik-1234/Mahad-flood-vizuilization-GEE',
+  },
+  {
+    id: 'rusle-wm', name: 'RUSLE_Western-Maharashtra',
+    title: 'RUSLE soil loss, Western Maharashtra', category: 'Soil erosion',
+    summary: 'RUSLE soil-erosion modelling across 35,000 km² of Western Maharashtra at 30 m, on Google Earth Engine.',
+    method: 'R from GPM IMERG rainfall · K from SoilGrids (EPIC equation) · LS from SRTM 30 m (McCool 1989) · C from ESA WorldCover and Sentinel-2 NDVI · P from slope classes',
+    data: 'GPM IMERG Final V06 · SoilGrids · SRTM 30 m · ESA WorldCover · Sentinel-2',
+    output: 'Soil-loss class map, vulnerability index and a hotspot mask above 40 t/ha/yr',
     url: 'https://github.com/Satwik-1234/RUSLE_Western-Maharashtra',
   },
   {
-    id: 'pravara-morph',
-    name: 'Pravara-River-Basin-Advanced-Morphometric-Hydrological-Analysis',
-    repoSlug: 'Satwik-1234/Pravara-River-Basin-Analysis',
-    title: 'Drainage Morphometry & Basin Prioritization',
-    category: 'Watershed Hydrology',
-    language: 'Python',
-    languageColor: '#3B82F6',
-    summary: 'Comprehensive extraction of linear, areal, and relief drainage parameters with compound priority rank scoring for sub-watershed soil and water conservation.',
-    algorithm: 'Horton & Strahler Stream Ordering + Compound Ranking (CR)',
-    dataInputs: 'ALOS PALSAR 12.5m RTC DEM, Survey of India Toposheets',
-    deliverables: 'Bifurcation Ratios, Drainage Density (Dd), Relief Ratio (Rh), Priority Rankings',
-    codeSnippet: `# Automated morphometric parameter calculations
-Rb = np.mean([N_u / N_u_plus_1 for N_u, N_u_plus_1 in stream_pairs])
-Dd = total_stream_length_km / basin_area_sqkm
-Fs = stream_count_total / basin_area_sqkm
-Rn = basin_relief_m * Dd  # Ruggedness number`,
-    cloneCmd: 'git clone https://github.com/Satwik-1234/Pravara-River-Basin-Advanced-Morphometric-Hydrological-Analysis.git',
+    id: 'pravara-morph', name: 'Pravara-River-Basin-Advanced-Morphometric-Hydrological-Analysis',
+    title: 'Pravara basin morphometry & hydrology', category: 'Watershed hydrology',
+    summary: 'An 18-section pipeline for watershed morphometry, flood hazard, soil erosion and soil-water conservation planning in the Pravara basin, Ahmednagar.',
+    method: '62+ basin shape, drainage and relief parameters (Horton, Strahler, Schumm) · PCA, K-means and entropy weights for sub-basin prioritisation',
+    data: 'SRTM 30 m DEM',
+    output: '24 maps at 600 DPI, 36 interactive charts and 18 result tables',
     url: 'https://github.com/Satwik-1234/Pravara-River-Basin-Advanced-Morphometric-Hydrological-Analysis',
   },
   {
-    id: 'crop-water-gee',
-    name: 'Crop-water-Balance-Analysis-GEE-',
-    repoSlug: 'Satwik-1234/Crop-water-Balance-Analysis-GEE-',
-    title: 'Cloud-Native Crop Water Balance & ET Engine',
-    category: 'Remote Sensing & Agri-Tech',
-    language: 'JavaScript',
-    languageColor: '#FACC15',
-    summary: 'Google Earth Engine script calculating spatial evapotranspiration (ET), crop water requirements (CWR), and soil water deficit indices at multi-temporal scales.',
-    algorithm: 'FAO-56 Penman-Monteith Formulation & SSEBop Energy Balance',
-    dataInputs: 'MODIS MOD16A2 ET (500m), Landsat-8 Surface Reflectance, CHIRPS Pentad',
-    deliverables: 'Crop Water Stress Indices (CWSI), Command Area Monthly Water Deficit Rasters',
-    codeSnippet: `// GEE Daily Evapotranspiration & Water Deficit
-var s2 = ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')
-  .filterBounds(roi)
-  .filterDate(startDate, endDate)
-  .map(maskS2clouds);
-
-var ndvi = s2.map(function(img) {
-  return img.normalizedDifference(['B8', 'B4']).rename('NDVI');
-});
-var kc = ndvi.map(function(img) {
-  return img.multiply(1.2).subtract(0.1).rename('Kc');
-});`,
-    cloneCmd: 'git clone https://github.com/Satwik-1234/Crop-water-Balance-Analysis-GEE-.git',
+    id: 'crop-water-gee', name: 'Crop-water-Balance-Analysis-GEE-',
+    title: 'Crop water balance & evapotranspiration', category: 'Agricultural water',
+    summary: 'Water-balance and evapotranspiration analysis for Satara, Sangli and Kolhapur districts, following FAO-56, on Google Earth Engine.',
+    method: 'Reference evapotranspiration by Penman–Monteith and Hargreaves · crop demand as Kc × ET₀ with FAO-56 crop coefficients',
+    data: 'MODIS land-surface temperature · ERA5-Land · Sentinel-2',
+    output: 'District water balance and crop evapotranspiration',
     url: 'https://github.com/Satwik-1234/Crop-water-Balance-Analysis-GEE-',
   },
   {
-    id: 'soil-erosion-gee',
-    name: 'Soil-Erosion-Analysis-GEE',
-    repoSlug: 'Satwik-1234/Soil-Erosion-Analysis-GEE',
-    title: 'GEE Cloud Planetary RUSLE Pipeline',
-    category: 'Planetary Computing',
-    language: 'JavaScript',
-    languageColor: '#FACC15',
-    summary: 'Zero-install interactive GEE cloud pipeline estimating erosion dynamics across multiple catchments with dynamic slider visualizations and zonal stats export.',
-    algorithm: 'Continuous Cloud-Computed Spatial RUSLE Matrix',
-    dataInputs: 'Sentinel-2 BOA, SRTM 30m Global DEM, OpenLandMap Soil Sand/Clay Grids',
-    deliverables: 'Real-time Regional Erosion Heatmaps, Sub-basin Tabular Zonal Summaries',
-    codeSnippet: `// Compute dynamic vegetation C-factor from NDVI in Earth Engine
-var ndviMean = ndviCollection.reduce(ee.Reducer.mean());
-var cFactor = ndviMean.expression(
-  'exp(-alpha * (ndvi / (beta - ndvi)))', {
-    'ndvi': ndviMean.select('NDVI_mean'),
-    'alpha': 2.0,
-    'beta': 1.0
-  }
-).rename('C_Factor');`,
-    cloneCmd: 'git clone https://github.com/Satwik-1234/Soil-Erosion-Analysis-GEE.git',
-    url: 'https://github.com/Satwik-1234/Soil-Erosion-Analysis-GEE',
-  },
-  {
-    id: 'trmm-gpm-extractor',
-    name: 'TRMM-GPM-Rainfall-Data-Extraction-Guide-Panchganga-Basin',
-    repoSlug: 'Satwik-1234/TRMM-GPM-Rainfall-Pipeline',
-    title: 'TRMM / GPM Satellite Rainfall Batch Extractor',
-    category: 'Data Engineering',
-    language: 'Python',
-    languageColor: '#3B82F6',
-    summary: 'High-throughput NetCDF4 parser and spatial aggregation pipeline converting 20+ years of satellite precipitation into clean time-series CSVs for hydraulic models.',
-    algorithm: 'Spatial Polygon Vector Masking & Weighted Grid Cell Averages',
-    dataInputs: 'NASA TRMM 3B42 (0.25°), GPM IMERG Final Run V06 (0.1°)',
-    deliverables: 'Daily/Monthly Basin Hyetographs, Extreme Rainfall Frequency Statistics',
-    codeSnippet: `# Spatial clip & organize NetCDF4 rainfall cubes
-import xarray as xr, geopandas as gpd, rioxarray
-basin_shape = gpd.read_file('panchganga_basin.shp')
-ds = xr.open_mfdataset('data/gpm_*.nc', combine='by_coords')
-ds = ds.rio.write_crs("EPSG:4326")
-clipped = ds.rio.clip(basin_shape.geometry, basin_shape.crs)
-df_rainfall = clipped['precipitationCal'].mean(dim=['lat', 'lon']).to_dataframe()`,
-    cloneCmd: 'git clone https://github.com/Satwik-1234/TRMM-GPM-Rainfall-Data-Extraction-Guide-Panchganga-Basin.git',
+    id: 'trmm-gpm-extractor', name: 'TRMM-GPM-Rainfall-Data-Extraction-Guide-Panchganga-Basin',
+    title: 'Satellite rainfall for the Panchganga, 2006–2025', category: 'Hydrology data',
+    summary: 'A guide and scripts for extracting twenty years of satellite rainfall for the Panchganga basin, organised by the 12 talukas of Kolhapur district, for continuous rainfall–runoff modelling.',
+    method: 'Extraction in Google Earth Engine, taluka by taluka',
+    data: 'GPM IMERG V07, with the TRMM-era record reprocessed in IMERG format',
+    output: 'Taluka-wise rainfall series',
     url: 'https://github.com/Satwik-1234/TRMM-GPM-Rainfall-Data-Extraction-Guide-Panchganga-Basin',
   },
-  {
-    id: 'bori-dam-breach',
-    name: 'BORI-DAM-breach-plots-',
-    repoSlug: 'Satwik-1234/BORI-DAM-breach-plots-',
-    title: 'Dam Breach Outflow & Wave Propagation Plots',
-    category: 'Hydraulic Modeling',
-    language: 'Python',
-    languageColor: '#3B82F6',
-    summary: 'Engineering visualization suite translating unsteady HEC-RAS 2D breach simulation tables into peak arrival times, hydrographs, and inundation lag curves.',
-    algorithm: 'Froehlich Dam Breach Hydrograph Analytics & Stage-Discharge Plotting',
-    dataInputs: 'HEC-RAS Unsteady Inundation Plan HDF5 / DSS Output Files',
-    deliverables: 'Peak Discharge Hydrographs, Wave Attenuation Profiles, Emergency Action Timers',
-    codeSnippet: `# Plot stage-discharge & wave lag propagation
-fig, ax1 = plt.subplots(figsize=(10, 5))
-ax1.plot(time_hours, breach_discharge, color='#213BA3', lw=2.2, label='Breach Outflow (m³/s)')
-ax1.set_ylabel('Discharge Q (m³/s)', color='#213BA3', fontweight='bold')
-ax2 = ax1.twinx()
-ax2.plot(time_hours, downstream_depth, color='#D6AE29', lw=1.8, ls='--', label='Downstream Depth (m)')
-ax1.grid(True, alpha=0.25)`,
-    cloneCmd: 'git clone https://github.com/Satwik-1234/BORI-DAM-breach-plots-.git',
-    url: 'https://github.com/Satwik-1234/BORI-DAM-breach-plots-',
-  },
 ];
+
+/** Other public repositories, by account. Names only — each links to its GitHub page. */
+export const moreRepos = {
+  personal: ['Flood-Frequency-Analysis-', 'Ghod_basin_study', 'Flood-Dash'],
+  cccss: ['PanchgangaFloodwatch', 'PanchgangaRainwatch', 'CCCSS-SUK-RAS_AUTOMATION', 'CCCSS-SUK-Instruments-Log'],
+};

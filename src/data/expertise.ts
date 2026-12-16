@@ -36,6 +36,16 @@ export const disciplines: Discipline[] = [
     certKeys: ['Drought', 'Flood Hazard'], map: 'overtop',
   },
   {
+    id: 'sar', name: 'SAR flood mapping',
+    claim: 'Radar sees through monsoon cloud — flood extent mapped from Sentinel-1 while the rain is still falling.',
+    proof: [
+      { what: 'Godavari basin, September 2024: Sentinel-1 VH amplitude thresholding with multi-scale area aggregation', where: 'Open repository', when: '2024' },
+      { what: 'Mahad, Savitri river, July 2024: VH log-ratio change detection with speckle filtering and slope masking', where: 'Open repository', when: '2024' },
+    ],
+    tools: ['Sentinel-1 GRD (C-band, VH)', 'Log-ratio change detection', 'Backscatter thresholding', 'Speckle filtering', 'Slope masking', 'Google Earth Engine'],
+    certKeys: ['Flood Hazard'],
+  },
+  {
     id: 'watershed', name: 'Watershed hydrology & conservation',
     claim: 'From catchment delineation and runoff modelling to on-the-ground soil-and-water structures.',
     proof: [
@@ -100,17 +110,6 @@ export const disciplines: Discipline[] = [
     ],
     tools: ['ANSYS', 'SolidWorks CAE', 'OpenFOAM', 'AutoCAD', 'Siemens NX'],
     certKeys: ['ANSYS', 'SOLIDWORKS', 'NX'],
-  },
-  {
-    id: 'code', name: 'Code & data science',
-    claim: 'Python and JavaScript pipelines so every analysis is reproducible — and a forecasting system in progress.',
-    proof: [
-      { what: 'HydroCast — operational flood-forecasting system for the Panchganga basin (Python, FastAPI, Next.js, PostGIS, GitHub Actions)', where: 'Open source', when: 'Operational' },
-      { what: 'Pravara pipeline: 19 sections, 24 maps at 600 DPI, 36 interactive charts, 8,000+ lines', where: 'Open repository', when: '' },
-      { what: 'RUSLE, crop-water balance, TRMM/GPM rainfall extraction and dam-breach plotting tools', where: 'GitHub · Satwik-1234', when: '' },
-    ],
-    tools: ['Python', 'JavaScript', 'R', 'GeoPandas', 'scikit-learn', 'Plotly', 'Jupyter'],
-    certKeys: ['ChatGPT'],
   },
 ];
 

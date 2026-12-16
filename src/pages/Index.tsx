@@ -7,30 +7,31 @@ import Expertise from '@/atlas/sections/Expertise';
 import Work from '@/atlas/sections/Work';
 import Hydrocast from '@/atlas/sections/Hydrocast';
 import Atlas from '@/atlas/sections/Atlas';
-import Practice from '@/atlas/sections/Practice';
-import Toolbox from '@/atlas/sections/Toolbox';
 import Code from '@/atlas/sections/Code';
+import Practice from '@/atlas/sections/Practice';
+import Engineering from '@/atlas/sections/Engineering';
+import Toolbox from '@/atlas/sections/Toolbox';
 import Certs from '@/atlas/sections/Certs';
-import PravahaBand from '@/atlas/sections/PravahaBand';
 import Contact from '@/atlas/sections/Contact';
 
 const nav = [
   { label: 'Disciplines', href: '#expertise' },
-  { label: 'Work', href: '#work' },
+  { label: 'Case studies', href: '#work' },
   { label: 'Hydrocast', href: '#hydrocast' },
   { label: 'Atlas', href: '#atlas' },
+  { label: 'Methods', href: '#methods' },
   { label: 'Practice', href: '#practice' },
-  { label: 'Toolbox', href: '#toolbox' },
   { label: 'Contact', href: '#contact' },
 ];
 
+// Order: who → what I do → case studies → the running system → maps → methods → career → tools → credentials.
 const Index = () => (
   <>
     <Helmet>
-      <title>Satwik K. Udupi — Hydrologist & GIS Analyst</title>
-      <meta name="description" content="Satwik K. Udupi — hydrologist and GIS analyst. Dam-break and flood modelling (HEC-RAS, HEC-HMS), watershed studies, remote sensing and the Hydrocast flood-prediction system. Founder, Pravaha Tattva Solutions." />
+      <title>Satwik K. Udupi — Flood Hydraulics, Hydrology & SAR</title>
+      <meta name="description" content="Satwik K. Udupi — flood hydraulics and hydrology. Dam-break and flood modelling (HEC-RAS, HEC-HMS), Sentinel-1 SAR flood mapping, watershed studies and the HydroCast flood early-warning system." />
     </Helmet>
-    <AtlasShell nav={nav} cta={{ label: 'Pravaha Tattva', to: '/pravaha-tattva' }} brand={<><span style={{ fontSize: 15 }}>◉</span><span>S.K.U<span className="brand-long"> — Hydrology & GIS</span></span></>}>
+    <AtlasShell nav={nav} cta={{ label: 'Pravaha Tattva', to: '/pravaha-tattva' }} brand={<><span style={{ fontSize: 15 }}>◉</span><span>S.K.U<span className="brand-long"> — Hydraulics & Hydrology</span></span></>}>
       <LightboxProvider>
         <Hero />
         <About />
@@ -38,11 +39,11 @@ const Index = () => (
         <Work />
         <Hydrocast />
         <Atlas />
-        <Practice />
-        <Toolbox />
         <Code />
+        <Practice />
+        <Engineering />
+        <Toolbox />
         <Certs />
-        <PravahaBand />
         <Contact />
       </LightboxProvider>
     </AtlasShell>

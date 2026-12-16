@@ -1,22 +1,7 @@
 import { Fragment, useRef, useState } from 'react';
-import { plates, mapById, redacted } from '@/data/portfolio';
-import { projectsFull } from '@/data/legacy';
-import { Disclosure, MaskLines, PlateHead, Reveal, pressable, useLightbox } from '../ui';
+import { plates, mapById } from '@/data/portfolio';
+import { MaskLines, PlateHead, Reveal, pressable, useLightbox } from '../ui';
 
-const detailIdx: Record<string, number> = { koyna: 0, mula: 1, panch: 2 };
-const Cols = ({ d }: { d: any }) => (
-  <div className="det-grid" style={{ display: 'grid', gap: '26px 36px' }}>
-    {([['Objectives', d.objectives], ['Datasets', d.datasets], ['Methodology', d.methodology], ['Analysis', d.analysis], ['Results', d.results]] as [string, string[]][]).filter(([, v]) => v?.length).map(([k, v]) => (
-      <div key={k}>
-        <div className="a-label" style={{ color: 'var(--ink)', marginBottom: 10 }}>{k}</div>
-        <ul style={{ display: 'grid', gap: 7 }}>{v.map((x) => (<li key={x} style={{ display: 'grid', gridTemplateColumns: '28px 1fr', color: 'var(--ink-soft)', fontSize: 15 }}><span style={{ color: 'var(--signal)' }}>—</span><span>{x}</span></li>))}</ul>
-      </div>
-    ))}
-    <div><div className="a-label" style={{ color: 'var(--ink)', marginBottom: 10 }}>Skills applied</div><div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>{d.skills.map((t: string) => <span className="a-tag" key={t}>{t}</span>)}</div></div>
-  </div>
-);
-
-/* Drag-to-compare slider: two maps, one clip. */
 const Compare = ({ a, b, la, lb }: { a: string; b: string; la: string; lb: string }) => {
   const [pos, setPos] = useState(55);
   const box = useRef<HTMLDivElement>(null);
@@ -38,8 +23,8 @@ const Compare = ({ a, b, la, lb }: { a: string; b: string; la: string; lb: strin
           <div style={{ position: 'absolute', top: 0, bottom: 0, left: `${pos}%`, width: 2, background: 'var(--signal)', transform: 'translateX(-1px)' }}>
             <div style={{ position: 'absolute', top: '50%', left: '50%', width: 46, height: 46, transform: 'translate(-50%,-50%)', borderRadius: '50%', background: 'var(--signal)', color: 'var(--signal-ink)', display: 'grid', placeItems: 'center', fontFamily: 'var(--f-mono)', fontSize: 14 }}>↔</div>
           </div>
-          <span className="a-label" style={{ position: 'absolute', left: 12, bottom: 12, background: 'rgba(242,237,226,.9)', padding: '4px 8px', color: 'var(--ink)' }}>{la}</span>
-          <span className="a-label" style={{ position: 'absolute', right: 12, bottom: 12, background: 'rgba(242,237,226,.9)', padding: '4px 8px', color: 'var(--ink)' }}>{lb}</span>
+          <span className="a-label" style={{ position: 'absolute', left: 12, bottom: 12, background: 'rgba(250,250,248,.9)', padding: '4px 8px', color: 'var(--ink)' }}>{la}</span>
+          <span className="a-label" style={{ position: 'absolute', right: 12, bottom: 12, background: 'rgba(250,250,248,.9)', padding: '4px 8px', color: 'var(--ink)' }}>{lb}</span>
         </div>
       </div>
       <input type="range" min={0} max={100} value={pos} onChange={(e) => setPos(+e.target.value)} aria-label="Compare scenarios" style={{ width: '100%', marginTop: 14, accentColor: 'var(--signal)' }} />
@@ -47,15 +32,12 @@ const Compare = ({ a, b, la, lb }: { a: string; b: string; la: string; lb: strin
   );
 };
 
-const RegRow = ({ url, children }: { url: string; children: React.ReactNode }) =>
-  url ? <a href={url} target="_blank" rel="noopener noreferrer" data-cursor="Open" style={{ display: 'block' }}>{children}</a> : <>{children}</>;
-
 const Work = () => {
   const { open } = useLightbox();
   return (
-    <section id="work" className="a-section" style={{ background: 'rgba(242,237,226,.9)' }}>
+    <section id="work" className="a-section" style={{ background: 'rgba(250,250,248,.9)' }}>
       <div className="a-wrap">
-        <PlateHead n="03" label="Selected work" right="Three studies" />
+        <PlateHead n="03" label="Case studies" right="Three studies · from the reports" />
         <h2 className="a-h2" style={{ maxWidth: '14ch', marginBottom: 'clamp(50px,8vw,120px)' }}>
           <MaskLines lines={[<>Maps that</>, <>change <span className="a-em">decisions.</span></>]} />
         </h2>
@@ -96,82 +78,35 @@ const Work = () => {
                     </div>
                   </Reveal>
                 </div>
-                <div style={{ gridColumn: '1 / -1', order: 3 }}>
-                  <Disclosure head={<span className="a-label" style={{ color: 'var(--ink)' }}>Full method, data &amp; results — {projectsFull[detailIdx[p.id]].title}</span>}>
-                    <Cols d={projectsFull[detailIdx[p.id]]} />
-                  </Disclosure>
-                  <div className="a-rule" />
+                <div style={{ order: 3, gridColumn: '1 / -1' }}>
+                  <Reveal>
+                    <div className="a-label" style={{ color: 'var(--ink)', paddingBottom: 12, borderBottom: '1px solid var(--rule-strong)', marginBottom: 18, display: 'flex', justifyContent: 'space-between', gap: 12 }}>
+                      <span>From the report</span><span style={{ color: 'var(--ink-soft)' }}>{p.figures.length} figures</span>
+                    </div>
+                    <div className="work-figs">
+                      {p.figures.map((f, k) => (
+                        <a key={f.src} href={f.src} target="_blank" rel="noopener noreferrer" data-cursor="Open" className="work-fig">
+                          <div className="a-plate" style={{ padding: 6 }}><img src={f.src} alt={f.caption} loading="lazy" /></div>
+                          <div className="a-caption"><span>{p.n}.{k + 1} — {f.caption}</span></div>
+                        </a>
+                      ))}
+                    </div>
+                  </Reveal>
                 </div>
               </article>
             );
           })}
         </div>
-
-        {/* Other builds */}
-        <div style={{ marginTop: 'clamp(90px,13vw,190px)' }}>
-          <PlateHead n="03a" label="Engineering builds" right="Design & mechanics" />
-          <div className="ob-grid" style={{ display: 'grid', gap: 'clamp(18px,3vw,40px)' }}>
-            {[projectsFull[3], projectsFull[4]].map((d: any, k: number) => (
-              <Reveal key={d.title} delay={k * 0.08}>
-                <div style={{ borderTop: '1px solid var(--rule-strong)', paddingTop: 20 }}>
-                  <div className="a-label">{d.duration}</div>
-                  <h3 className="a-h3" style={{ margin: '10px 0 18px' }}>{d.title}</h3>
-                  <div className="ob-det"><Cols d={d} /></div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-
-        {/* Field register — government & confidential work */}
-        <div style={{ marginTop: 'clamp(90px,13vw,200px)' }}>
-          <PlateHead n="03b" label="Client register" right="Government, institutional & CSR work" />
-          <div style={{ display: 'grid', gap: 24 }} className="reg-grid">
-            <Reveal>
-              <h3 className="a-h3" style={{ maxWidth: '16ch' }}>Work for clients, <span className="a-em">on the record.</span></h3>
-              <p className="a-lede" style={{ marginTop: 18 }}>
-                Dam-safety, flood-frequency and CSR engagements, each with a public method record. Client documents stay with the client; further government work is held under confidentiality.
-              </p>
-            </Reveal>
-            <div>
-              {redacted.map((r, i) => (
-                <Reveal key={r.code} delay={Math.min(i, 5) * 0.05}>
-                  <RegRow url={r.url}>
-                  <div style={{ display: 'grid', gridTemplateColumns: '78px 1fr auto', gap: 18, padding: '22px 0', borderTop: '1px solid var(--rule-strong)', alignItems: 'start' }} className="reg-row">
-                    <span className="a-label" style={{ color: 'var(--signal)', paddingTop: 4 }}>{r.code}</span>
-                    <div>
-                      <div style={{ fontWeight: 600, fontSize: 18 }}>{r.scope}</div>
-                      <p style={{ color: 'var(--ink-soft)', marginTop: 4 }}>
-                        {r.client === 'Withheld' ? <span className="redact">Client name withheld here</span> : r.client}
-                      </p>
-                      <p className="a-mono" style={{ fontSize: 12, marginTop: 8, color: 'var(--ink-soft)' }}>
-                        {r.code === 'GOV-X' ? <><span className="redact">methods and datasets redacted</span> · {r.method}</> : <>{r.method} · {r.tools}</>}
-                      </p>
-                    </div>
-                    <span className="a-label" style={{ border: '1px solid var(--rule-strong)', padding: '4px 8px', whiteSpace: 'nowrap', transform: 'rotate(-2deg)' }}>{r.status}</span>
-                  </div>
-                  </RegRow>
-                </Reveal>
-              ))}
-              <div className="a-rule" />
-            </div>
-          </div>
-        </div>
       </div>
       <style>{`
         .work-plate{grid-template-columns:1fr}
-        .det-grid{grid-template-columns:1fr}
-        .ob-grid{grid-template-columns:1fr}
-        @media(min-width:760px){.det-grid{grid-template-columns:1fr 1fr}}
-        @media(min-width:960px){.ob-grid{grid-template-columns:1fr 1fr}.ob-det .det-grid{grid-template-columns:1fr 1fr}}
-        .reg-grid{grid-template-columns:1fr}
-        .redact{background:var(--ink);color:transparent;user-select:none;padding:0 .3em;display:inline-block;line-height:1.1}
+        .work-figs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,26px)}
+        .work-fig img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;background:#fff}
+        @media(min-width:960px){.work-figs{grid-template-columns:repeat(4,1fr)}}
         @media(min-width:960px){
           .work-plate{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}
           .work-plate:nth-child(even){grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
-          .reg-grid{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:80px}
         }
-        @media(max-width:600px){.reg-row{grid-template-columns:1fr !important}}
       `}</style>
     </section>
   );
